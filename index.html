@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Oreo Empire • Staff Recruitment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  color:white;
+  overflow-x:hidden;
+  background:black;
+}
+
+/* BACKGROUND */
+
+.bg{
+  position:fixed;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1517866184231-7ef94c2ea930?q=80&w=947&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8M3wxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+  center/cover no-repeat;
+  transform:scale(1.08);
+  filter:brightness(0.35) contrast(1.1) saturate(1.2);
+  z-index:-3;
+}
+
+/* OVERLAY */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(0,0,0,0.7), transparent 60%),
+    linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.9));
+  z-index:-2;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(45px,8vw,95px);
+  letter-spacing:4px;
+  text-shadow:0 10px 40px rgba(0,0,0,0.8);
+}
+
+.hero p{
+  max-width:700px;
+  margin:20px auto;
+  opacity:0.9;
+  line-height:1.7;
+}
+
+/* BUTTONS */
+
+.btn{
+  margin-top:25px;
+  padding:15px 36px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.08);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  backdrop-filter:blur(12px);
+  font-weight:700;
+  font-size:15px;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:white;
+  color:black;
+  box-shadow:0 10px 40px rgba(255,255,255,0.15);
+}
+
+/* PAGES */
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:90px 20px;
+}
+
+.active{
+  display:block;
+  animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.title{
+  text-align:center;
+  font-family:'Cinzel',serif;
+  font-size:42px;
+  margin-bottom:25px;
+  letter-spacing:2px;
+}
+
+/* BOXES */
+
+.box{
+  max-width:900px;
+  margin:auto;
+  padding:40px;
+  border-radius:24px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(28px);
+  box-shadow:0 30px 100px rgba(0,0,0,0.75);
+}
+
+/* REQUIREMENTS */
+
+.requirements ul{
+  list-style:none;
+  display:grid;
+  gap:14px;
+  margin-top:20px;
+}
+
+.requirements li{
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(0,0,0,0.28);
+  border:1px solid rgba(255,255,255,0.08);
+  line-height:1.6;
+}
+
+.requirements-buttons{
+  display:flex;
+  gap:15px;
+  margin-top:30px;
+}
+
+.requirements-buttons button{
+  flex:1;
+}
+
+/* FORM */
+
+label{
+  font-size:13px;
+  opacity:0.9;
+  font-weight:500;
+}
+
+input,
+textarea{
+  width:100%;
+  margin:8px 0 18px;
+  padding:14px 15px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(0,0,0,0.35);
+  color:white;
+  outline:none;
+  transition:0.25s;
+  font-family:'Inter',sans-serif;
+}
+
+input:focus,
+textarea:focus{
+  border-color:white;
+  transform:scale(1.01);
+  background:rgba(0,0,0,0.55);
+}
+
+textarea{
+  min-height:110px;
+  resize:none;
+}
+
+/* RADIO */
+
+.activity{
+  display:flex;
+  gap:10px;
+  margin:10px 0 20px;
+}
+
+.activity input{
+  display:none;
+}
+
+.activity label{
+  flex:1;
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.35);
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.activity label:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+.activity input:checked + label{
+  background:white;
+  color:black;
+  transform:scale(1.03);
+  font-weight:700;
+}
+
+/* FORM BUTTONS */
+
+.form-buttons{
+  display:flex;
+  gap:15px;
+  margin-top:10px;
+}
+
+.form-buttons button{
+  flex:1;
+}
+
+/* SUBMIT */
+
+.submit{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:white;
+  color:black;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:15px;
+}
+
+.submit:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 40px rgba(255,255,255,0.15);
+}
+
+/* STATUS */
+
+.status{
+  text-align:center;
+  margin-top:14px;
+  opacity:0.9;
+  font-weight:500;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  .box{
+    padding:25px;
+  }
+
+  .activity{
+    flex-direction:column;
+  }
+
+  .requirements-buttons,
+  .form-buttons{
+    flex-direction:column;
+  }
+
+  .title{
+    font-size:34px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div>
+
+    <h1>OREO EMPIRE</h1>
+
+    <p>
+      Elite Staff Recruitment Portal. Apply now to join the moderation team
+      and become part of something powerful.
+    </p>
+
+    <button class="btn" onclick="openRequirements()">
+      Apply Now
+    </button>
+
+  </div>
+
+</section>
+
+<!-- REQUIREMENTS PAGE -->
+
+<section class="page" id="requirementsPage">
+
+  <h1 class="title">Application Requirements</h1>
+
+  <div class="box requirements">
+
+    <ul>
+
+      <li>✔ Must be a trusted member of the server.</li>
+
+      <li>✔ Must have at least <strong>2,500+</strong> messages in the server.</li>
+
+      <li>✔ Must be <strong>Level 25+</strong> in the server.</li>
+
+      <li>✔ Must be an active member in the community.</li>
+
+      <li>✔ Must have a good reputation and no recent serious punishments.</li>
+
+      <li>✔ Must be respectful and follow all server rules.</li>
+
+      <li>✔ Must be able to stay professional and help members when needed.</li>
+
+    </ul>
+
+    <div class="requirements-buttons">
+
+      <button class="btn" onclick="backHome()">
+        Back
+      </button>
+
+      <button class="btn" onclick="openForm()">
+        I Agree
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FORM PAGE -->
+
+<section class="page" id="formPage">
+
+  <h1 class="title">Staff Application</h1>
+
+  <div class="box">
+
+    <form id="form">
+
+      <label>Full Name :</label>
+      <input id="name" required>
+
+      <label>Discord Username :</label>
+      <input id="username" required>
+
+      <label>Discord UID :</label>
+      <input id="userid" required>
+
+      <label>Gender :</label>
+
+      <div class="activity">
+
+        <input type="radio" id="male" name="gender" value="Male">
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label>
+
+      </div>
+
+      <label>Age (13+) :</label>
+      <input id="age" required>
+
+      <label>Your Server Join Date :</label>
+      <input id="join" required>
+
+      <label>Total Server Messages :</label>
+      <textarea id="messages" required></textarea>
+
+      <label>Your Current Server Level :</label>
+      <input id="level" required>
+
+      <label>
+        Do you have previous moderation experience? (If yes explain)
+      </label>
+
+      <textarea id="experience"></textarea>
+
+      <label>What makes you suitable for this role :</label>
+      <textarea id="why" required></textarea>
+
+      <label>Anything else you would like us to know :</label>
+      <textarea id="extra"></textarea>
+
+      <label>Activity Status :</label>
+
+      <div class="activity">
+
+        <input type="radio" id="active" name="act" value="Active">
+        <label for="active">Active</label>
+
+        <input type="radio" id="semi" name="act" value="Semi Active">
+        <label for="semi">Semi Active</label>
+
+        <input type="radio" id="low" name="act" value="Low">
+        <label for="low">Low</label>
+
+      </div>
+
+      <div class="form-buttons">
+
+        <button type="button" class="btn" onclick="backRequirements()">
+          Back
+        </button>
+
+        <button class="submit" type="submit">
+          Submit Application
+        </button>
+
+      </div>
+
+      <div class="status" id="status"></div>
+
+    </form>
+
+  </div>
+
+</section>
+
+<script>
+
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1508919659137597560/GzKiTL8nYN-Sax0T9unnsGDbxJQ7THeYcMo_SE7OA-SQHwT7CW0Vv59mEDqBTElxqhaw";
+
+/* OPEN REQUIREMENTS */
+
+function openRequirements(){
+
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("requirementsPage")
+    .classList.add("active");
+}
+
+/* BACK HOME */
+
+function backHome(){
+
+  document.getElementById("requirementsPage")
+    .classList.remove("active");
+
+  document.getElementById("home").style.display = "flex";
+}
+
+/* OPEN FORM */
+
+function openForm(){
+
+  document.getElementById("requirementsPage")
+    .classList.remove("active");
+
+  document.getElementById("formPage")
+    .classList.add("active");
+}
+
+/* BACK TO REQUIREMENTS */
+
+function backRequirements(){
+
+  document.getElementById("formPage")
+    .classList.remove("active");
+
+  document.getElementById("requirementsPage")
+    .classList.add("active");
+}
+
+/* FORM SUBMIT */
+
+document.getElementById("form")
+.addEventListener("submit", async (e)=>{
+
+  e.preventDefault();
+
+  const gender =
+    document.querySelector('input[name="gender"]:checked')?.value
+    || "Not Selected";
+
+  const activity =
+    document.querySelector('input[name="act"]:checked')?.value
+    || "Not Selected";
+
+  const data = {
+
+    content:"# New Staff Application",
+
+    embeds:[{
+
+      title:"Oreo Empire Recruitment",
+
+      color:16777215,
+
+      fields:[
+
+        {
+          name:"Full Name",
+          value:document.getElementById("name").value,
+          inline:true
+        },
+
+        {
+          name:"Discord Username",
+          value:document.getElementById("username").value,
+          inline:true
+        },
+
+        {
+          name:"Discord UID",
+          value:document.getElementById("userid").value
+        },
+
+        {
+          name:"Gender",
+          value:gender,
+          inline:true
+        },
+
+        {
+          name:"Age",
+          value:document.getElementById("age").value,
+          inline:true
+        },
+
+        {
+          name:"Join Date",
+          value:document.getElementById("join").value
+        },
+
+        {
+          name:"Total Messages",
+          value:document.getElementById("messages").value
+        },
+
+        {
+          name:"Server Level",
+          value:document.getElementById("level").value
+        },
+
+        {
+          name:"Moderation Experience",
+          value:document.getElementById("experience").value || "None"
+        },
+
+        {
+          name:"Why Should We Choose You?",
+          value:document.getElementById("why").value
+        },
+
+        {
+          name:"Extra Information",
+          value:document.getElementById("extra").value || "None"
+        },
+
+        {
+          name:"Activity Status",
+          value:activity
+        }
+
+      ],
+
+      footer:{
+        text:"Oreo Empire Recruitment System"
+      },
+
+      timestamp:new Date().toISOString()
+
+    }]
+  };
+
+  const status = document.getElementById("status");
+
+  status.innerText = "Sending application...";
+
+  try{
+
+    const res = await fetch(WEBHOOK_URL,{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify(data)
+
+    });
+
+    if(res.ok){
+
+      status.innerText =
+        "✅ Application submitted successfully!";
+
+      status.style.color = "#9dffb0";
+
+      document.getElementById("form").reset();
+
+    }else{
+
+      status.innerText =
+        "❌ Failed to submit application!";
+
+      status.style.color = "#ffb3b3";
+    }
+
+  }catch(err){
+
+    status.innerText = "⚠ Network error!";
+    status.style.color = "#ffd59e";
+  }
+
+});
+
+</script>
+
+</body>
+</html>
